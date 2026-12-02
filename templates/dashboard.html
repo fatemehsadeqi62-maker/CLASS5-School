@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}پنل {{ role_info.title }}{% endblock %}
+{% block content %}
+<section class="dashboard-head"><div><span class="eyebrow">مدیریت کلاس پنجم</span><h1>سلام، {{ role_info.title }} 👋</h1><p>{% if role=='teacher' %}شما به تمام بخش‌های سامانه دسترسی دارید.{% else %}در این پنل فقط بخش مربوط به مسئولیت شما قابل مدیریت است.{% endif %}</p></div><a class="btn btn-light" href="{{ url_for('home') }}">مشاهده سایت</a></section>
+{% if role=='teacher' %}
+<section class="panel-box"><div class="section-head"><div><span class="eyebrow">امنیت حساب‌ها</span><h2>تغییر رمز پنل‌ها</h2></div></div><p class="muted">برای تغییر هر رمز، رمز جدید را در کادر مربوط وارد کنید. کادرهای خالی بدون تغییر می‌مانند.</p>
+<form method="post" action="{{ url_for('change_passwords') }}" class="password-grid">
+<input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+{% for key, info in all_roles.items() %}<label>{{ info.title }}<input type="password" name="password_{{ key }}" minlength="8" placeholder="رمز جدید (حداقل ۸ نویسه)"></label>{% endfor %}
+<button class="btn btn-primary">ذخیره رمزها</button>
+</form></section>
+{% endif %}
+<section class="dashboard-layout">
+<div class="panel-box form-box"><span class="eyebrow">اطلاعیه تازه</span><h2>ثبت اطلاعیه جدید</h2>
+<form method="post" action="{{ url_for('add_notice') }}" enctype="multipart/form-data" class="notice-form">
+<input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+<label>عنوان اطلاعیه<input name="title" required maxlength="120" placeholder="عنوان را بنویسید"></label>
+<label>بخش مربوطه<select name="category" required>{% if role=='teacher' %}<option value="فرهنگی">فرهنگی</option><option value="نظمی">نظمی</option><option value="آموزشی">آموزشی</option>{% else %}<option value="{{ role_info.category }}">{{ role_info.category }}</option>{% endif %}</select></label>
+<label>متن اطلاعیه<textarea name="body" rows="5" required maxlength="5000" placeholder="جزئیات اطلاعیه..."></textarea></label>
+<label>جایزه (اختیاری)<input name="prize" maxlength="250" placeholder="مثلاً لوح تقدیر و هدیه"></label>
+<label class="upload-label">تصویر اطلاعیه (اختیاری)<input type="file" name="image" accept=".png,.jpg,.jpeg,.webp,.gif"><small>حداکثر ۵ مگابایت؛ JPG، PNG، WEBP یا GIF</small></label>
+<button class="btn btn-primary full">＋ ثبت اطلاعیه</button>
+</form></div>
+<div class="panel-box notices-box"><div class="section-head"><div><span class="eyebrow">آرشیو</span><h2>اطلاعیه‌های ثبت‌شده</h2></div><span class="count-pill">{{ notices|length }}</span></div>
+{% if notices %}<div class="manage-list">{% for n in notices %}<article class="manage-card">
+<div class="manage-info"><span class="tag {{ 'purple' if n.category=='فرهنگی' else 'green' if n.category=='نظمی' else 'orange' }}">{{ n.category }}</span><h3>{{ n.title }}</h3><p>{{ n.body }}</p>{% if n.prize %}<small>🏆 {{ n.prize }}</small>{% endif %}{% if n.image %}<img class="mini-image" src="{{ url_for('uploaded_file', filename=n.image) }}" alt="تصویر اطلاعیه">{% endif %}</div>
+<form method="post" action="{{ url_for('delete_notice', notice_id=n.id) }}" onsubmit="return confirm('این اطلاعیه حذف شود؟')"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="btn btn-danger btn-small">حذف</button></form>
+</article>{% endfor %}</div>{% else %}<div class="empty-small">هنوز اطلاعیه‌ای ثبت نشده است.</div>{% endif %}
+</div></section>
+{% endblock %}

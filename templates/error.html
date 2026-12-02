@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}خطای {{ code }}{% endblock %}
+{% block content %}<section class="empty-state error-state"><div>🔒</div><h1>خطای {{ code }}</h1><p>{{ message }}</p><a class="btn btn-primary" href="{{ url_for('home') }}">بازگشت به صفحه اصلی</a></section>{% endblock %}

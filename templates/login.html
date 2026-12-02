@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}ورود {{ role_info.title }}{% endblock %}
+{% block content %}
+<section class="login-wrap"><div class="login-card">
+  <div class="login-icon">{% if role=='teacher' %}👩‍🏫{% elif role=='nazmi' %}📘{% elif role=='amoozeshi' %}✏️{% else %}🎨{% endif %}</div>
+  <span class="eyebrow">ورود به پنل اختصاصی</span><h1>{{ role_info.title }}</h1>
+  <p>رمز ورود مخصوص این بخش را وارد کنید.</p>
+  <form method="post" action="{{ url_for('login', role=role) }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <label for="password">رمز عبور</label><input id="password" name="password" type="password" required autocomplete="current-password" placeholder="رمز ورود">
+    <button class="btn btn-primary full">ورود به پنل</button>
+  </form>
+  <a class="back-link" href="{{ url_for('home') }}">← بازگشت به صفحه اصلی</a>
+</div></section>
+{% endblock %}
