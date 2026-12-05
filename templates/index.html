@@ -1,33 +1,97 @@
+
 {% extends "base.html" %}
 {% block title %}کلاس پنجم شهید ذوالفقاری{% endblock %}
+
 {% block content %}
-<section class="hero">
-  <div class="hero-copy">
-    <span class="eyebrow">سامانه اطلاع‌رسانی کلاس</span>
-    <h1>کلاس پنجم<br><strong>شهید ذوالفقاری</strong></h1>
-    <p>خبرهای مهم کلاس، برنامه‌ها، فعالیت‌ها و جایزه‌های ما در یک جا.</p>
-    <a class="btn btn-primary" href="#notices">دیدن اطلاعیه‌ها <span>←</span></a>
-  </div>
-  <div class="hero-art"><div class="art-circle">۵</div><div class="art-card">📚 <b>با هم یاد می‌گیریم</b><small>با هم پیشرفت می‌کنیم</small></div><span class="spark spark-one">✦</span><span class="spark spark-two">✧</span></div>
-</section>
-<section class="section-head" id="notices"><div><span class="eyebrow">تازه‌های کلاس</span><h2>آخرین اطلاعیه‌ها</h2></div><span class="count-pill">{{ notices|length }} اطلاعیه</span></section>
-<div class="category-strip">
-  <a href="#c-farhangi" class="category-chip purple">فرهنگی</a>
-  <a href="#c-nazmi" class="category-chip green">نظمی</a>
-  <a href="#c-amoozeshi" class="category-chip orange">آموزشی</a>
+
+<!-- نام مدرسه -->
+<div class="school-brand">
+    <span class="school-icon">🏫</span>
+    <span>مدرسه شاهد پسران</span>
 </div>
+
+<!-- بخش اصلی -->
+<section class="hero">
+    <div class="hero-copy">
+        <span class="eyebrow">سامانه اطلاع‌رسانی کلاس</span>
+        <h1>کلاس پنجم<br><strong>شهید ذوالفقاری</strong></h1>
+        <p>خبرهای مهم کلاس، برنامه‌ها، فعالیت‌ها و جایزه‌های ما در یک جا.</p>
+        <a class="btn btn-primary" href="#notices">
+            دیدن اطلاعیه‌ها <span>←</span>
+        </a>
+    </div>
+
+    <div class="hero-art">
+        <div class="art-circle">۵</div>
+        <div class="art-card">
+            📚 <b>با هم یاد می‌گیریم</b>
+            <small>با هم پیشرفت می‌کنیم</small>
+        </div>
+        <span class="spark spark-one">✦</span>
+        <span class="spark spark-two">✧</span>
+    </div>
+</section>
+
+<!-- اطلاعیه‌ها -->
+<section class="section-head" id="notices">
+    <div>
+        <span class="eyebrow">تازه‌های کلاس</span>
+        <h2>آخرین اطلاعیه‌ها</h2>
+    </div>
+    <span class="count-pill">{{ notices|length }} اطلاعیه</span>
+</section>
+
+<!-- دسته‌بندی‌ها -->
+<div class="category-strip">
+    <a href="#c-farhangi" class="category-chip purple">فرهنگی</a>
+    <a href="#c-nazmi" class="category-chip green">نظمی</a>
+    <a href="#c-amoozeshi" class="category-chip orange">آموزشی</a>
+</div>
+
 {% if notices %}
 <div class="notice-grid">
-{% for n in notices %}
-<article class="notice-card">
-  <div class="notice-top"><span class="tag {{ 'purple' if n.category=='فرهنگی' else 'green' if n.category=='نظمی' else 'orange' }}">{{ n.category }}</span><small>{{ n.created_at }}</small></div>
-  {% if n.image %}<img class="notice-image" src="{{ url_for('uploaded_file', filename=n.image) }}" alt="تصویر اطلاعیه">{% endif %}
-  <h3>{{ n.title }}</h3><p class="notice-body">{{ n.body }}</p>
-  {% if n.prize %}<div class="prize">🏆 <span><b>جایزه</b>{{ n.prize }}</span></div>{% endif %}
-</article>
-{% endfor %}
+
+    {% for n in notices %}
+    <article class="notice-card">
+
+        <div class="notice-top">
+            <span class="tag {{ 'purple' if n.category=='فرهنگی' else 'green' if n.category=='نظمی' else 'orange' }}">
+                {{ n.category }}
+            </span>
+            <small>{{ n.created_at }}</small>
+        </div>
+
+        {% if n.image %}
+        <img class="notice-image"
+             src="{{ url_for('uploaded_file', filename=n.image) }}"
+             alt="تصویر اطلاعیه">
+        {% endif %}
+
+        <h3>{{ n.title }}</h3>
+        <p class="notice-body">{{ n.body }}</p>
+
+        {% if n.prize %}
+        <div class="prize">
+            🏆
+            <span>
+                <b>جایزه</b>
+                {{ n.prize }}
+            </span>
+        </div>
+        {% endif %}
+
+    </article>
+    {% endfor %}
+
 </div>
 {% else %}
-<div class="empty-state"><div>📢</div><h3>هنوز اطلاعیه‌ای ثبت نشده است</h3><p>به‌زودی خبرهای تازه کلاس اینجا قرار می‌گیرند.</p></div>
+
+<div class="empty-state">
+    <div>📢</div>
+    <h3>هنوز اطلاعیه‌ای ثبت نشده است</h3>
+    <p>به‌زودی خبرهای تازه کلاس اینجا قرار می‌گیرند.</p>
+</div>
+
 {% endif %}
+
 {% endblock %}
