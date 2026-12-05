@@ -3,12 +3,14 @@
     --bg: #f3f7ff;
     --white: #ffffff;
     --primary: #2463b5;
+    --primary-dark: #174b91;
     --dark: #142b4d;
     --muted: #71819a;
     --border: #e2eaf5;
     --purple: #8959d9;
     --green: #239b70;
     --orange: #e99432;
+    --shadow: 0 8px 25px rgba(30, 70, 120, .07);
 }
 
 * {
@@ -25,38 +27,165 @@ body {
     color: var(--dark);
     font-family: Tahoma, Arial, sans-serif;
     direction: rtl;
+    line-height: 1.8;
 }
 
-/* نام مدرسه */
+/* =========================
+   HEADER
+========================= */
 
-.school-brand {
-    position: absolute;
-    top: 22px;
-    left: 35px;
-    direction: rtl;
+.topbar {
+    min-height: 100px;
+    padding: 16px 35px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 4px 18px rgba(20, 50, 90, .04);
+}
+
+/* نام کلاس */
+
+.brand {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 13px 20px;
-    background: white;
-    border: 2px solid #dceaff;
-    border-radius: 16px;
-    box-shadow: 0 8px 25px rgba(30, 75, 130, 0.12);
-    color: #174b91;
+    color: var(--dark);
+    text-decoration: none;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.brand small {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: normal;
+}
+
+.brand-mark {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, #2463b5, #73a9ed);
+    color: white;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 900;
+}
+
+/* منوی سایت */
+
+.topbar nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.topbar nav a {
+    color: var(--dark);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 10px 16px;
+    border-radius: 10px;
+    transition: .25s;
+}
+
+.topbar nav a:hover {
+    background: #eaf2ff;
+    color: var(--primary);
+}
+
+/* نام بزرگ مدرسه شاهد پسران */
+
+.school-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    background: linear-gradient(135deg, #e5f0ff, #ffffff);
+    color: #123f7b;
+    padding: 15px 23px;
+    border: 2px solid #c6dcfa;
+    border-radius: 17px;
     font-size: 29px;
     font-weight: 900;
-    z-index: 100;
+    box-shadow: 0 7px 20px rgba(26, 79, 145, .12);
+    white-space: nowrap;
 }
 
-.school-icon {
-    font-size: 36px;
+.school-title-icon {
+    font-size: 39px;
 }
 
-/* بخش اصلی */
+/* =========================
+   BUTTONS
+========================= */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 23px;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+}
+
+.btn-light {
+    background: #edf4ff;
+    color: var(--primary);
+}
+
+.btn-light:hover {
+    background: #dceaff;
+}
+
+.btn-small {
+    padding: 9px 16px;
+    font-size: 13px;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+    width: min(1150px, calc(100% - 36px));
+    margin: 0 auto;
+    min-height: 65vh;
+}
+
+/* =========================
+   HERO
+========================= */
 
 .hero {
-    margin: 100px auto 55px;
-    max-width: 1150px;
+    margin: 45px auto 55px;
     padding: 65px 55px;
     background: linear-gradient(135deg, #e2efff, #ffffff);
     border: 1px solid var(--border);
@@ -65,6 +194,7 @@ body {
     justify-content: space-between;
     align-items: center;
     gap: 35px;
+    overflow: hidden;
 }
 
 .hero-copy {
@@ -94,30 +224,12 @@ body {
     color: var(--muted);
     line-height: 2;
     font-size: 16px;
+    margin-bottom: 25px;
 }
 
-.btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    padding: 15px 25px;
-    border-radius: 12px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: .25s;
-}
-
-.btn-primary {
-    background: var(--primary);
-    color: white;
-}
-
-.btn-primary:hover {
-    background: #174b91;
-    transform: translateY(-3px);
-}
-
-/* تصویر تزئینی */
+/* =========================
+   HERO ART
+========================= */
 
 .hero-art {
     position: relative;
@@ -149,7 +261,7 @@ body {
     background: white;
     padding: 17px 22px;
     border-radius: 15px;
-    box-shadow: 0 10px 30px #193d701c;
+    box-shadow: var(--shadow);
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -175,14 +287,16 @@ body {
     left: 15px;
 }
 
-/* عنوان اطلاعیه‌ها */
+/* =========================
+   SECTION HEAD
+========================= */
 
 .section-head {
-    max-width: 1150px;
     margin: 45px auto 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 15px;
 }
 
 .section-head h2 {
@@ -199,10 +313,11 @@ body {
     font-weight: bold;
 }
 
-/* دسته‌بندی */
+/* =========================
+   CATEGORY
+========================= */
 
 .category-strip {
-    max-width: 1150px;
     margin: 25px auto;
     display: flex;
     flex-wrap: wrap;
@@ -234,10 +349,11 @@ body {
     background: #fff0d9;
 }
 
-/* کارت اطلاعیه */
+/* =========================
+   NOTICE GRID
+========================= */
 
 .notice-grid {
-    max-width: 1150px;
     margin: 30px auto;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -249,7 +365,7 @@ body {
     padding: 22px;
     border-radius: 20px;
     border: 1px solid var(--border);
-    box-shadow: 0 8px 25px rgba(30, 70, 120, .05);
+    box-shadow: var(--shadow);
     transition: .25s;
     overflow: hidden;
 }
@@ -307,7 +423,9 @@ body {
     gap: 5px;
 }
 
-/* حالت خالی */
+/* =========================
+   EMPTY STATE
+========================= */
 
 .empty-state {
     max-width: 650px;
@@ -327,36 +445,123 @@ body {
     color: var(--muted);
 }
 
-/* نمایشگرهای کوچک */
+/* =========================
+   FLASH MESSAGES
+========================= */
+
+.flash-list {
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.flash {
+    padding: 13px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.flash.success {
+    background: #e1f7ed;
+    color: #19845d;
+}
+
+.flash.error,
+.flash.danger {
+    background: #ffe8e8;
+    color: #c03939;
+}
+
+.flash.warning {
+    background: #fff0d9;
+    color: #ad721c;
+}
+
+.flash.info {
+    background: #e3efff;
+    color: #2463b5;
+}
+
+/* =========================
+   LOGOUT
+========================= */
+
+.logout-form {
+    margin: 0;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    margin-top: 70px;
+    padding: 28px 20px;
+    text-align: center;
+    background: white;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer span {
+    color: #e9a63a;
+    margin-right: 8px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
 
 @media (max-width: 900px) {
-    .hero,
-    .section-head,
-    .category-strip,
-    .notice-grid {
-        margin-right: 18px;
-        margin-left: 18px;
+
+    .topbar {
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .school-title {
+        width: 100%;
+        font-size: 25px;
+        padding: 13px;
+        justify-content: center;
+    }
+
+    .school-title-icon {
+        font-size: 32px;
+    }
+
+    .hero {
+        margin-top: 30px;
+        padding: 40px 25px;
     }
 
     .notice-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-
-    .school-brand {
-        position: relative;
-        top: auto;
-        left: auto;
-        width: fit-content;
-        margin: 18px auto;
-        font-size: 23px;
-    }
-
-    .hero {
-        margin-top: 25px;
-    }
 }
 
 @media (max-width: 600px) {
+
+    .topbar {
+        flex-direction: column;
+    }
+
+    .brand {
+        font-size: 19px;
+    }
+
+    .topbar nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .school-title {
+        font-size: 21px;
+    }
+
     .hero {
         flex-direction: column;
         padding: 35px 22px;
@@ -371,6 +576,12 @@ body {
         width: 100%;
     }
 
+    .art-circle {
+        width: 160px;
+        height: 160px;
+        font-size: 75px;
+    }
+
     .notice-grid {
         grid-template-columns: 1fr;
     }
@@ -379,11 +590,11 @@ body {
         font-size: 20px;
     }
 
-    .school-brand {
-        font-size: 21px;
+    .section-head {
+        align-items: flex-start;
     }
 
-    .school-icon {
-        font-size: 29px;
+    .count-pill {
+        font-size: 11px;
     }
 }
